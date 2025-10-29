@@ -1,0 +1,7 @@
+services:
+  Makopedia\Bundle\ProductLabelBundle\Manager\ProductLabelManager:
+    arguments:
+      - '@doctrine.orm.entity_manager'
+  Makopedia\Bundle\ProductLabelBundle\Entity\Extension\ProductExtensionListener:
+    tags:
+      - { name: doctrine.event_listener, event: loadClassMetadata }

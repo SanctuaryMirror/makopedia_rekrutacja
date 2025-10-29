@@ -1,0 +1,2 @@
+bundles:
+  - { name: Makopedia\Bundle\ProductLabelBundle\ProductLabelBundle, priority: 255 }

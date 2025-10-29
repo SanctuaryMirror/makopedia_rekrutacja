@@ -1,0 +1,23 @@
+datagrids:
+  products-grid:
+    source:
+      query:
+        join:
+          left:
+            - { join: oro_product, alias: p }
+            - { join: p.makopediaLabels, alias: pl }
+    columns:
+      labels:
+        label: Labels
+        type: twig
+        frontend_type: html
+        template: '@MakopediaProductLabelBundle/datagrid/columns/labels.html.twig'
+    filters:
+      columns:
+        labels:
+          type: entity
+          data_name: pl.id
+          options:
+            field_options:
+              class: Makopedia\Bundle\ProductLabelBundle\Entity\ProductLabel
+              multiple: true

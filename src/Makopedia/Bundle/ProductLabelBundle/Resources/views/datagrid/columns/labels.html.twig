@@ -1,0 +1,20 @@
+{% if record.getValue('labels') is iterable %}
+    {% for label in record.getValue('labels') %}
+        {% if label.name is defined %}
+            <span class="badge badge-info" style="margin-right: 3px;">
+                {{ label.name }}
+            </span>
+        {% else %}
+            {# jeśli grid zwraca tylko string lub array #}
+            <span class="badge badge-secondary">{{ label }}</span>
+        {% endif %}
+    {% else %}
+        <span class="text-muted">No labels</span>
+    {% endfor %}
+{% else %}
+    {% if record.getValue('labels') %}
+        <span class="badge badge-info">{{ record.getValue('labels') }}</span>
+    {% else %}
+        <span class="text-muted">No labels</span>
+    {% endif %}
+{% endif %}
