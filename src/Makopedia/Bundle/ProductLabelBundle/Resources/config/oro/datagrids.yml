@@ -1,0 +1,32 @@
+datagrids:
+  makopedia-product-label-grid:
+    label: Makopedia Product Labels
+    source:
+      type: orm
+      query:
+        select:
+          - pl.id
+          - pl.name
+          - pl.code
+          - pl.is_active
+        from:
+          - { table: Makopedia\Bundle\ProductLabelBundle\Entity\ProductLabel, alias: pl }
+    columns:
+      id:
+        label: ID
+      name:
+        label: Name
+      code:
+        label: Code
+      is_active:
+        label: Active
+        frontend_type: boolean
+    filters:
+      columns:
+        name: { type: string, data_name: pl.name }
+        code: { type: string, data_name: pl.code }
+        is_active: { type: boolean, data_name: pl.is_active }
+    sorters:
+      columns:
+        id: { data_name: pl.id }
+        name: { data_name: pl.name }

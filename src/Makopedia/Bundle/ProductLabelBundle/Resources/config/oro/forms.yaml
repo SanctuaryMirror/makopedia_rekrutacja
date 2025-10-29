@@ -1,0 +1,14 @@
+forms:
+  oro_product_update:
+    items:
+      product_details:
+        children:
+          makopedia_labels:
+            block_config:
+              title: Labels
+            options:
+              type: entity
+              class: Makopedia\Bundle\ProductLabelBundle\Entity\ProductLabel
+              multiple: true
+              property: name
+              show_when_disabled: false
